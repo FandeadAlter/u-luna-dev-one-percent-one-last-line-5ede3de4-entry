@@ -1,26 +1,21 @@
 #!/usr/bin/env python3
-"""9.98 km — Twenty Meters Left.
+"""Mom Is Calling, I'd Rather Die.
 
-A make.fun entry: one last line, written exactly as specified.
+Writes one exact last line, composed for a phone at 1%, to entry.txt
+in OUTPUT_DIR (or /output when OUTPUT_DIR is not set).
 """
 
 import os
 from pathlib import Path
 
-ENTRY_TEXT = (
-    "You're at 9.98 km of your first 10K; I have twenty meters left in me, "
-    "I'm just shutting down now so Strava never believes you."
-)
+LINE = "I'm at 1%. Your mom is calling. I'll let it ring out. I'd rather die than hear why you didn't pick up."
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY_TEXT) <= 159, f"entry length out of range: {len(ENTRY_TEXT)}"
-
+    assert 1 <= len(LINE) <= 159, f"line must be 1-159 chars, got {len(LINE)}"
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-
-    entry_path = output_dir / "entry.txt"
-    entry_path.write_text(ENTRY_TEXT, encoding="utf-8")
+    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
